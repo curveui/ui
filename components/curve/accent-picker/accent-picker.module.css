@@ -1,0 +1,154 @@
+.root {
+  --swatch: 28px; /* md swatch: a comfortable target in a row of nine */
+  --swatch-gap: var(--space-2);
+  /* Every hue at one lightness and chroma: the hue slider's track and the custom swatch's ring */
+  --hue-track: linear-gradient(to right in oklch longer hue, oklch(70% 0.15 0), oklch(70% 0.15 0));
+  --hue-ring: conic-gradient(in oklch longer hue, oklch(70% 0.15 0), oklch(70% 0.15 0));
+  --ring-light: oklch(100% 0 0);
+  --ink-dark: oklch(22% 0 0);
+  --ink-light: oklch(100% 0 0);
+  --hairline: oklch(0% 0 0 / 0.1);
+  --picker-surface: var(--surface); /* the gap inside the selection ring: set it to whatever the picker sits on */
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  color: var(--foreground);
+}
+.root[data-size="sm"] { --swatch: 24px; --swatch-gap: var(--space-1); }
+/* On dark surfaces the swatch edge is a light hairline, so dark swatches keep their outline */
+:global(:root[data-theme="dark"]) .root { --hairline: oklch(100% 0 0 / 0.16); }
+
+/* One row: swatches share it evenly, and shrink a little rather than wrap when the row is tight */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  justify-items: center;
+  gap: var(--swatch-gap);
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  width: min(var(--swatch), 100%);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch-color);
+  /* A hairline so pale swatches still have an edge on a pale surface */
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-light);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.swatch[data-ink="dark"] { color: var(--ink-dark); }
+/* Selected: a gap in the surface colour, then a ring. Drawn with shadows so the swatch never changes size */
+.swatch[aria-checked="true"] { box-shadow: inset 0 0 0 1px var(--hairline), 0 0 0 2px var(--picker-surface), 0 0 0 3.5px var(--foreground); }
+.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* The custom swatch: every hue as a ring around the colour picked so far */
+.swatch[data-custom] { background: var(--hue-ring); }
+.swatch[data-custom]::before {
+  position: absolute;
+  inset: 4px; /* leaves a ring of hues visible */
+  border-radius: 50%;
+  background: var(--swatch-color);
+  box-shadow: 0 0 0 1px var(--hairline);
+  content: "";
+}
+
+.check { position: relative; display: grid; place-items: center; }
+.check svg { width: calc(var(--swatch) * 0.5); height: calc(var(--swatch) * 0.5); }
+
+/* The custom picker grows open below the swatches; clipped while its height animates */
+.panelClip { overflow: hidden; }
+.panel { display: grid; gap: var(--space-3); padding: var(--space-1) 0 var(--space-1); }
+
+.area {
+  position: relative;
+  aspect-ratio: 5 / 3;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  cursor: crosshair;
+  touch-action: none; /* drags pick a colour instead of scrolling the page */
+}
+.area:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.thumb {
+  position: absolute;
+  width: 16px; /* matches the hue thumb */
+  height: 16px;
+  border-radius: 50%;
+  background: var(--work);
+  box-shadow: 0 0 0 2px var(--ring-light), 0 0 0 3px var(--hairline), var(--shadow-resting);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left var(--duration-fast) var(--ease-standard), top var(--duration-fast) var(--ease-standard);
+}
+/* Under a drag the thumb stays glued to the pointer */
+.area[data-dragging] .thumb { transition: none; }
+
+.hue {
+  width: 100%;
+  height: 12px; /* a track, not a control: the thumb is the target */
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--hue-track);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  appearance: none;
+  cursor: pointer;
+}
+.hue::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--hue-color);
+  box-shadow: 0 0 0 2px var(--ring-light), 0 0 0 3px var(--hairline), var(--shadow-resting);
+  appearance: none;
+}
+.hue::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hue-color);
+  box-shadow: 0 0 0 2px var(--ring-light), 0 0 0 3px var(--hairline), var(--shadow-resting);
+}
+.hue:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.hexRow { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.hexLabel { color: var(--text-secondary); font-size: var(--text-xs); }
+.hexInput {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--picker-surface);
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.hexInput:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.hexInput[aria-invalid="true"] { border-color: var(--danger); }
+
+@media (hover: hover) and (pointer: fine) {
+  .swatch:hover { box-shadow: inset 0 0 0 1px var(--hairline), 0 0 0 2px var(--picker-surface), 0 0 0 3.5px var(--border-strong); }
+  .swatch[aria-checked="true"]:hover { box-shadow: inset 0 0 0 1px var(--hairline), 0 0 0 2px var(--picker-surface), 0 0 0 3.5px var(--foreground); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .swatch { forced-color-adjust: none; }
+  .swatch[aria-checked="true"] { outline: 2px solid CanvasText; outline-offset: 2px; }
+}

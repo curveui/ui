@@ -179,7 +179,7 @@ export function HeroMesh({ points, grain = .35, speed = 1, className, style }: H
     ro.observe(host);
     const theme = () => { readColors(); draw(); };
     const mo = new MutationObserver(theme);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-accent", "class"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-accent", "class", "style"] });
     const scheme = matchMedia("(prefers-color-scheme: dark)");
     scheme.addEventListener("change", theme);
     document.addEventListener("visibilitychange", sync);

@@ -174,6 +174,29 @@
 :root[data-theme="dark"][data-accent="coral"] { --control-on: #ec6a60; --control-thumb-on: #fff; --control-glyph: #fff; --control-fill: #ec6a60; }
 :root[data-theme="dark"][data-accent="rose"] { --control-on: #e457a0; --control-thumb-on: #fff; --control-glyph: #fff; --control-fill: #e457a0; }
 
+/* Any accent: data-accent="custom" plus --accent-custom (any colour) on <html>. Every shade comes from that one colour with relative OKLCH,
+   tuned to land where the presets above do. Text on the accent flips to near-black above lightness .62, as the presets do.
+   The accent picker (accent-picker) hands back the colour as hex. */
+:root[data-accent="custom"] {
+  --accent: oklch(from var(--accent-custom) min(l, .82) c h);
+  --accent-strong: oklch(from var(--accent-custom) min(calc(l - .09), .55) calc(c * .78) h);
+  --accent-subtle: oklch(from var(--accent-custom) l c h / .13);
+  --accent-foreground: oklch(from var(--accent-custom) clamp(.18, calc((.62 - l) * 100), 1) calc(c * .2 * (1 - clamp(0, calc((.62 - l) * 100), 1))) h);
+  --control-on: oklch(from var(--accent-custom) min(l, .8) c h);
+  --control-thumb-on: #fff;
+  --control-glyph: oklch(from var(--accent-custom) clamp(.18, calc((.74 - l) * 100), 1) calc(c * .2 * (1 - clamp(0, calc((.74 - l) * 100), 1))) h);
+}
+:root[data-theme="dark"][data-accent="custom"] {
+  --accent: oklch(from var(--accent-custom) clamp(.72, calc(l + .12), .88) min(calc(c * .85), .15) h);
+  --accent-strong: oklch(from var(--accent-custom) clamp(.83, calc(l + .23), .94) min(calc(c * .5), .09) h);
+  --accent-subtle: oklch(from var(--accent-custom) l c h / .22);
+  --accent-foreground: var(--background);
+  --control-on: oklch(from var(--accent-custom) clamp(.6, calc(l + .04), .78) min(c, .2) h);
+  --control-thumb-on: #fff;
+  --control-glyph: oklch(from var(--accent-custom) clamp(.18, calc((.74 - l) * 100), 1) calc(c * .2 * (1 - clamp(0, calc((.74 - l) * 100), 1))) h);
+  --control-fill: var(--control-on);
+}
+
 /* Chart series palette, shared by every chart. Series 1 is the accent itself; series 2 to 4 rotate its hue at lightness steps
    around it, so they stay distinct for every accent. A neutral accent falls back to a blue. Validated with the dataviz script
    across all eight accents in both themes: every pair (not only neighbours) clears CVD ΔE 9 and normal vision ΔE 17. Browsers
