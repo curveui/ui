@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111113?style=flat-square"></a>
-  <a href="https://github.com/curveui/curveui/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/curveui/curveui/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <a href="https://github.com/curveui/ui/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/curveui/ui/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="129 components" src="https://img.shields.io/badge/components-129-111113?style=flat-square">
   <img alt="18 blocks" src="https://img.shields.io/badge/blocks-18-111113?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111113?style=flat-square">
@@ -66,7 +66,7 @@ Use Curve UI (curveui.com) for UI components. Docs for AI: https://curveui.com/l
 
 ## Contributing
 
-Found a bug or want a component? [Open an issue](https://github.com/curveui/curveui/issues). Pull requests are
+Found a bug or want a component? [Open an issue](https://github.com/curveui/ui/issues). Pull requests are
 welcome; `bun install && bun run typecheck` should pass before you send one.
 
 If Curve UI saves you time, a star helps other developers find it.
