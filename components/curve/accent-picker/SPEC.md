@@ -53,7 +53,7 @@ near-black above lightness 0.62, where the preset accents flip too.
 | Swatch | 28px circle (24px at `sm`) with a hairline edge; selected adds a `--surface` gap and a `--foreground` ring, so nothing resizes |
 | Check | Half the swatch; white, or near-black on light colours |
 | Custom swatch | Every hue as a ring around the colour picked so far |
-| Tone area | 5:3, `--radius-control`; chroma across, lightness down, at the current hue; colours a screen cannot show stay empty |
+| Tone area | 5:3, `--radius-control`, at the current hue: lightness down; across, how vivid, as a share of the most that lightness can be on screen. So the whole area is usable: the left edge is grey, the right edge the most vivid colour there is |
 | Hue slider | 12px track of every hue at one lightness; 16px thumb in the current hue |
 | Hex field | `--control-height-sm`, tabular figures; applies on Enter or blur |
 
@@ -68,7 +68,7 @@ near-black above lightness 0.62, where the preset accents flip too.
 | `size` | `"sm" \| "md"` | `"md"` | |
 | `className`, `...rest` | | | Reach the root |
 
-Also exported: `defaultAccents`, `parseColor`, `oklchToHex`, `maxChroma`.
+Also exported: `defaultAccents`, `parseColor`, `oklchToHex`, `maxChroma`, `vividness`.
 
 ## States
 | State | Look |
@@ -86,14 +86,14 @@ Also exported: `defaultAccents`, `parseColor`, `oklchToHex`, `maxChroma`.
 | Tab | Into the swatch row (one stop), then the tone area, hue slider and hex field when the picker is open |
 | Arrow keys (swatches) | Move to the next or previous swatch and select it; wraps |
 | Home / End (swatches) | First or last swatch |
-| Arrow left / right (tone area) | Less or more chroma; Shift takes bigger steps |
+| Arrow left / right (tone area) | Less or more vivid; Shift takes bigger steps |
 | Arrow up / down (tone area) | Lighter or darker; Shift takes bigger steps |
-| Arrows (hue slider) | Turn the hue by one degree |
+| Arrows (hue slider) | Turn the hue by one degree; the colour keeps how vivid it is |
 | Enter (hex field) | Apply the typed colour; Escape puts the current one back |
 
 ## Accessibility
 - The swatches are a `radiogroup` of `radio` buttons with names ("Blue", "Custom color, #2f6bff").
-- The tone area is a `slider` whose value text reads lightness and chroma; the hue is a native range input.
+- The tone area is a `slider` whose value text reads lightness and vividness; the hue is a native range input.
 - The custom swatch points at the picker with `aria-controls`.
 - Off-screen colours are never offered: picks are pulled back into sRGB, so the hex always matches what is shown.
 - With forced colours the selected swatch gets a system outline.

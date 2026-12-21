@@ -18,8 +18,8 @@ export interface AccentOption {
 
 /**
  * Pick an accent from a row of swatches, or any color from the last one. The custom swatch opens a compact OKLCH picker: a tone area
- * (chroma across, lightness down) at the chosen hue, a hue slider and a hex field. Working in OKLCH keeps lightness steady while the
- * hue changes, and the area only offers colors a screen can show, so whatever is picked works as a theme accent.
+ * at the chosen hue (lightness down; across, how vivid as a share of the most that lightness and hue can be on screen), a hue slider
+ * and a hex field. Every point of the area is a color a screen can show, and lightness stays steady while the hue changes.
  */
 export interface AccentPickerProps extends Omit<ComponentPropsWithoutRef<"div">, "defaultValue" | "onChange"> {
   /** A preset's `value`, or a hex color for a custom pick. */
@@ -90,6 +90,12 @@ export function maxChroma(l: number, h: number) {
     else hi = mid;
   }
   return lo;
+}
+
+/** How vivid a color is, from 0 (grey) to 1 (the most its lightness and hue can be on screen). */
+export function vividness({ l, c, h }: Oklch) {
+  const max = maxChroma(l, h);
+  return max < 1e-4 ? 0 : clamp(c / max);
 }
 
 /** Hex for a color, with chroma pulled back into sRGB first. */
@@ -180,9 +186,9 @@ export function AccentPicker({
     const img = ctx.createImageData(AREA_W, AREA_H);
     for (let y = 0; y < AREA_H; y++) {
       const l = 1 - y / (AREA_H - 1);
+      const max = maxChroma(l, work.h);
       for (let x = 0; x < AREA_W; x++) {
-        const rgb = oklchToLinear({ l, c: (x / (AREA_W - 1)) * C_MAX, h: work.h });
-        if (!inGamut(rgb)) continue;
+        const rgb = oklchToLinear({ l, c: (x / (AREA_W - 1)) * max, h: work.h });
         const i = (y * AREA_W + x) * 4;
         img.data[i] = Math.round(clamp(toGamma(clamp(rgb[0]))) * 255);
         img.data[i + 1] = Math.round(clamp(toGamma(clamp(rgb[1]))) * 255);
@@ -197,15 +203,20 @@ export function AccentPicker({
   const [dragging, setDragging] = useState(false);
   const fromPointer = (e: ReactPointerEvent) => {
     const r = area.current!.getBoundingClientRect();
-    pickWork({ ...work, c: clamp((e.clientX - r.left) / r.width) * C_MAX, l: 1 - clamp((e.clientY - r.top) / r.height) });
+    const l = 1 - clamp((e.clientY - r.top) / r.height);
+    pickWork({ ...work, l, c: clamp((e.clientX - r.left) / r.width) * maxChroma(l, work.h) });
   };
+  const vivid = vividness(work);
   const onAreaKey = (e: ReactKeyboardEvent) => {
     const big = e.shiftKey;
     const dc = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     const dl = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0;
     if (!dc && !dl) return;
     e.preventDefault();
-    pickWork({ ...work, c: work.c + dc * (big ? 0.02 : 0.005), l: work.l + dl * (big ? 0.05 : 0.01) });
+    // Lightness moves on its own; vividness keeps its share, so the color stays as vivid as it can at the new lightness
+    const l = clamp(work.l + dl * (big ? 0.05 : 0.01));
+    const v = clamp(vivid + dc * (big ? 0.1 : 0.02));
+    pickWork({ ...work, l, c: v * maxChroma(l, work.h) });
   };
 
   const commitHex = () => {
@@ -292,7 +303,7 @@ export function AccentPicker({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(work.l * 100)}
-                aria-valuetext={`Lightness ${pct(work.l)}, chroma ${work.c.toFixed(2)}`}
+                aria-valuetext={`Lightness ${pct(work.l)}, vividness ${pct(vivid)}`}
                 data-dragging={dragging || undefined}
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
@@ -305,7 +316,7 @@ export function AccentPicker({
                 onKeyDown={onAreaKey}
               >
                 <canvas ref={canvas} width={AREA_W} height={AREA_H} className={styles.canvas} aria-hidden="true" />
-                <span className={styles.thumb} aria-hidden="true" style={{ left: pct(work.c / C_MAX), top: pct(1 - work.l) }} />
+                <span className={styles.thumb} aria-hidden="true" style={{ left: `${vivid * 100}%`, top: `${(1 - work.l) * 100}%` }} />
               </div>
 
               <input
@@ -317,7 +328,11 @@ export function AccentPicker({
                 value={Math.round(work.h)}
                 aria-label="Hue"
                 aria-valuetext={`Hue ${Math.round(work.h)} degrees`}
-                onChange={(e) => pickWork({ ...work, h: Number(e.target.value) })}
+                onChange={(e) => {
+                  // keep how vivid the color is: the same share of what the new hue allows
+                  const h = Number(e.target.value);
+                  pickWork({ ...work, h, c: vivid * maxChroma(work.l, h) });
+                }}
               />
 
               <label className={styles.hexRow}>
