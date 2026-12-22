@@ -56,6 +56,7 @@ the page's address: `curveui.com/components/date-picker` is `date-picker`.
 | Add one component | `npx curveui add button` |
 | Add several at once | `npx curveui add button dialog tabs` |
 | Get the latest version of a component | `npx curveui add button --overwrite` |
+| Sign in for Pro components | `npx @curveui/cli login` |
 | See the help | `npx curveui --help` |
 
 `--overwrite` replaces your copy, including any changes you made to it. Commit your work first.
@@ -106,13 +107,19 @@ Accents: `neutral`, `blue`, `violet`, `rose`, `coral`, `orange`, `amber`, `green
 ## Pro components
 
 1. Create a token under Plan in [your account](https://curveui.com/account?section=plan).
-2. Put it in `.env.local` in your project. Don't commit this file.
+2. Sign in once on your computer, and paste the token when it asks:
 
    ```sh
-   CURVEUI_TOKEN=your-token
+   npx @curveui/cli login
    ```
 
-3. Add Pro components the same way: `npx curveui add kanban-board`
+3. Add Pro components the same way, in any project: `npx curveui add kanban-board`
+
+The token is saved in a private file on your computer (`~/.config/curveui/token`), not in your project.
+`npx @curveui/cli logout` removes it.
+
+**On a build server, or to use another token in one project,** set `CURVEUI_TOKEN` in the environment or in `.env.local`
+instead. It is used before the saved one. Don't commit it.
 
 ## If something goes wrong
 
@@ -121,7 +128,7 @@ Accents: `neutral`, `blue`, `violet`, `rose`, `coral`, `orange`, `amber`, `green
 | `Set up this project first` | Run `npx @curveui/cli init` in this folder. |
 | `No package.json here, and the folder isn't empty` | Go to your app's folder first, or name a new one: `npx @curveui/cli init my-app`. |
 | `This looks like the top of a monorepo` | Run `init` with one of the apps it lists. |
-| `Not in the free library` | Check the spelling. If it's a Pro component, add your token as shown above. |
+| `Not in the free library` | Check the spelling. If it's a Pro component, run `npx @curveui/cli login` first. |
 | `failed to resolve import "@/components/…"` in Vite | Use a relative path, as in step 3, or [set up `@/` in Vite](https://curveui.com/docs/installation#vite). |
 
 Still stuck? [Open an issue](https://github.com/curveui/ui/issues).

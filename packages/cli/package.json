@@ -1,6 +1,6 @@
 {
   "name": "@curveui/cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Set up Curve UI in a React project and add components. Works on top of the shadcn CLI.",
   "type": "module",
   "bin": { "curveui": "bin/curveui.mjs" },
