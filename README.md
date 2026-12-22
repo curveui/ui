@@ -57,6 +57,9 @@ export default function Page() {
 }
 ```
 
+In Vite, import it with a relative path, such as `./components/curve/button/button` from `src/App.tsx`.
+All commands and fixes for common problems are in the [command's guide](./packages/cli/README.md).
+
 <details>
 <summary>Other ways to install</summary>
 

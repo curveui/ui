@@ -1,37 +1,132 @@
 # @curveui/cli
 
-Sets up [Curve UI](https://curveui.com) in a React project and adds its components. It runs the
-[shadcn CLI](https://ui.shadcn.com/docs/cli) for you, so the source lands in your project and is yours to edit.
+Add [Curve UI](https://curveui.com) components to a React project. The code is copied into your project, so you can edit it.
+
+<a href="https://curveui.com"><img alt="Curve UI components in use" src="https://raw.githubusercontent.com/curveui/ui/main/.github/assets/demo-light.webp" width="100%"></a>
+
+You need Node.js 20 or newer. You don't need Tailwind or shadcn set up first.
+
+## Quick start
+
+**1. Set up your project.** Run this in your app's folder, the one with `package.json`:
 
 ```sh
-npx @curveui/cli init        # once per project
-npx curveui add button       # any time after that
+npx @curveui/cli init
 ```
 
-<img alt="Curve UI components in use" src="https://raw.githubusercontent.com/curveui/ui/main/.github/assets/demo-light.webp" width="100%">
+No project yet? Run it in an empty folder and choose Next.js or Vite.
 
-Use it often? Install it once with `npm install -g @curveui/cli`, then run `curveui init` and `curveui add button`.
+**2. Add a component:**
 
-## init
+```sh
+npx curveui add button
+```
 
-In an existing project, run it in the app's folder. It:
+**3. Use it.** In Next.js, for example in `app/page.tsx`:
 
-1. adds the `@curveui` and `@curveui-pro` registries to `components.json`, creating the file if there is none
-   (and an `@/` path in `tsconfig.json`, which shadcn needs)
-2. installs the design tokens and imports them in your app's entry file, before your own CSS
-3. adds this package to your dev dependencies, so `npx curveui` works
+```tsx
+import { Button } from "@/components/curve/button/button";
 
-You don't need Tailwind. Running it again changes nothing that is already set up.
+export default function Page() {
+  return <Button>Save changes</Button>;
+}
+```
 
-To start a new project, run it in an empty folder and choose Next.js or Vite, or name a folder: `npx @curveui/cli init my-app --next` (or `--vite`).
-In a monorepo, name the app: `npx @curveui/cli init apps/web`.
+In Vite, for example in `src/App.tsx`, use a relative path:
 
-## add
+```tsx
+import { Button } from "./components/curve/button/button";
 
-`npx curveui add <name...>` installs components and blocks by name into `components/curve/`. Browse them at
-[curveui.com](https://curveui.com/components/button). Other options go to `shadcn add`, such as `--overwrite`.
+export default function App() {
+  return <Button>Save changes</Button>;
+}
+```
 
-[Pro](https://curveui.com/pricing) components install the same way. Create a token in
-[your account](https://curveui.com/account?section=plan) and put it in `.env.local` as `CURVEUI_TOKEN`.
+That's it. Find more components at [curveui.com](https://curveui.com/components/button). The name to use is the last part of
+the page's address: `curveui.com/components/date-picker` is `date-picker`.
 
-MIT licensed. It collects no data.
+## Commands
+
+| I want to | Run |
+|---|---|
+| Set up the project I'm in | `npx @curveui/cli init` |
+| Start a new Next.js project | `npx @curveui/cli init my-app --next` |
+| Start a new Vite project | `npx @curveui/cli init my-app --vite` |
+| Set up one app in a monorepo | `npx @curveui/cli init apps/web` |
+| Add one component | `npx curveui add button` |
+| Add several at once | `npx curveui add button dialog tabs` |
+| Get the latest version of a component | `npx curveui add button --overwrite` |
+| See the help | `npx curveui --help` |
+
+`--overwrite` replaces your copy, including any changes you made to it. Commit your work first.
+
+After `init my-app`, go into the new folder with `cd my-app` before you add components.
+
+### With pnpm, Yarn or Bun
+
+| | Set up | Add |
+|---|---|---|
+| pnpm | `pnpm dlx @curveui/cli init` | `pnpm curveui add button` |
+| Yarn | `yarn dlx @curveui/cli init` | `yarn curveui add button` |
+| Bun | `bunx @curveui/cli init` | `bunx curveui add button` |
+
+### Without npx
+
+Install it once on your computer, then use the short command in any project:
+
+```sh
+npm install -g @curveui/cli
+curveui init
+curveui add button
+```
+
+## What `init` changes
+
+- **`components.json`**: adds the Curve UI registries, and creates the file if you don't have one.
+- **`tsconfig.json`** or **`jsconfig.json`**: adds the `@/` import path, only if you have no path like it and no `components.json`.
+- **`components/curve/foundation.css`**: adds the colours, spacing and motion that every component uses.
+- **Your entry file**, such as `app/layout.tsx` or `src/main.tsx`: imports that CSS file.
+- **`package.json`**: adds `@curveui/cli` to your dev dependencies, so `npx curveui` works for your whole team.
+
+You can run it again safely. It leaves alone what is already set up.
+
+Components go in `components/curve/`, or `src/components/curve/` if your project has a `src` folder.
+
+## Dark mode and accent colour
+
+Set them on the `<html>` element:
+
+```html
+<html data-theme="dark" data-accent="violet">
+```
+
+Accents: `neutral`, `blue`, `violet`, `rose`, `coral`, `orange`, `amber`, `green`. More in the
+[theming guide](https://curveui.com/docs/theming).
+
+## Pro components
+
+1. Create a token under Plan in [your account](https://curveui.com/account?section=plan).
+2. Put it in `.env.local` in your project. Don't commit this file.
+
+   ```sh
+   CURVEUI_TOKEN=your-token
+   ```
+
+3. Add Pro components the same way: `npx curveui add kanban-board`
+
+## If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `Set up this project first` | Run `npx @curveui/cli init` in this folder. |
+| `No package.json here, and the folder isn't empty` | Go to your app's folder first, or name a new one: `npx @curveui/cli init my-app`. |
+| `This looks like the top of a monorepo` | Run `init` with one of the apps it lists. |
+| `Not in the free library` | Check the spelling. If it's a Pro component, add your token as shown above. |
+| `failed to resolve import "@/components/…"` in Vite | Use a relative path, as in step 3, or [set up `@/` in Vite](https://curveui.com/docs/installation#vite). |
+
+Still stuck? [Open an issue](https://github.com/curveui/ui/issues).
+
+## Good to know
+
+It runs the [shadcn CLI](https://ui.shadcn.com/docs/cli) for you, so other options are passed to `shadcn add`.
+It collects no data. MIT licensed.
