@@ -1,5 +1,5 @@
 // Runs the command the way a person would, in empty folders: creates a project, adds a component, builds it,
-// then signs in and out. CI runs it on Windows, macOS and Linux.
+// then signs in and out. CI runs it on Windows and Linux.
 //   node packages/cli/test/smoke.mjs [next|vite|login ...]      PM=pnpm|yarn|bun picks the package manager
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
