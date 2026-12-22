@@ -3,7 +3,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { createInterface } from "node:readline/promises";
+import { emitKeypressEvents } from "node:readline";
 
 const SITE = "https://curveui.com";
 const PACKAGE = "@curveui/cli";
@@ -15,20 +15,33 @@ const REGISTRIES = {
 // Where frameworks load global CSS, most specific first
 const ENTRIES = ["app/layout", "src/app/layout", "app/root", "src/routes/__root", "pages/_app", "src/pages/_app", "src/main", "src/index"].flatMap((p) => [`${p}.tsx`, `${p}.jsx`, `${p}.ts`, `${p}.js`]);
 
-const HELP = `Curve UI ${SITE}
+// ─── Colour ───
 
-  npx ${PACKAGE} init [folder]   Set up a project. In an empty or new folder it creates one first:
+const useColor = !process.env.NO_COLOR && (Boolean(process.env.FORCE_COLOR) || (process.stdout.isTTY && process.env.TERM !== "dumb"));
+const paint = (open, close = 39) => (text) => (useColor ? `\x1b[${open}m${text}\x1b[${close}m` : text);
+const bold = paint(1, 22);
+const dim = paint(2, 22);
+const red = paint(31);
+const green = paint(32);
+const yellow = paint(33);
+const cyan = paint(36);
+const violet = paint("38;5;141");
+const mint = paint("38;5;79");
+
+const HELP = `${bold(violet("Curve UI"))} ${dim(SITE)}
+
+  ${cyan(`npx ${PACKAGE} init`)} [folder]   Set up a project. In an empty or new folder it creates one first:
                                    --next for Next.js, --vite for Vite
-  npx curveui add <name...>        Add components or blocks, e.g. npx curveui add button dialog
+  ${cyan("npx curveui add")} <name...>        Add components or blocks, e.g. npx curveui add button dialog
 `;
 
 let cwd = process.cwd();
 const at = (...p) => join(cwd, ...p);
-const say = (text) => console.log(text);
+const say = (text) => console.log(text.replace(/^✓/, green("✓")).replace(/^!/, yellow("!")));
 const show = (file) => relative(cwd, file).split(sep).join("/");
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 function fail(text) {
-  console.error(text);
+  console.error(`${red("✗")} ${text}`);
   process.exit(1);
 }
 
@@ -67,16 +80,62 @@ function runPackage(name, ...args) {
 }
 const shadcn = (...args) => runPackage("shadcn@latest", ...args);
 
+// ─── Questions ───
+
+/** A list to choose from with the arrow keys, a number or the first letter; Enter confirms. */
+function choose(question, options) {
+  const { stdin, stdout } = process;
+  let active = 0;
+  let drawn = 0;
+  const draw = (lines) => {
+    stdout.write(`${drawn ? `\x1b[${drawn}A` : ""}\x1b[J${lines.join("\n")}\n`);
+    drawn = lines.length;
+  };
+  const list = () =>
+    draw([
+      `${violet("◆")} ${bold(question)}`,
+      ...options.map((o, i) => `${violet("│")}  ${i === active ? `${o.color("●")} ${bold(o.color(o.label))}  ${dim(o.hint)}` : dim(`○ ${o.label}`)}`),
+      `${violet("└")}  ${dim("↑/↓ to move, Enter to choose")}`,
+    ]);
+  return new Promise((done) => {
+    const finish = (chosen) => {
+      stdin.off("keypress", onKey);
+      stdin.setRawMode(false);
+      stdin.pause();
+      stdout.write("\x1b[?25h");
+      if (chosen) draw([`${green("✓")} ${question} ${bold(chosen.color(chosen.label))}`, ""]);
+      done(chosen?.value ?? null);
+    };
+    const onKey = (text, key) => {
+      if ((key.ctrl && key.name === "c") || key.name === "escape") return finish(null);
+      if (key.name === "return" || key.name === "enter") return finish(options[active]);
+      const picked = options.findIndex((o, i) => text === String(i + 1) || text?.toLowerCase() === o.label[0].toLowerCase());
+      if (picked >= 0) active = picked;
+      else if (["up", "left", "k"].includes(key.name)) active = (active + options.length - 1) % options.length;
+      else if (["down", "right", "j", "tab"].includes(key.name)) active = (active + 1) % options.length;
+      else return;
+      list();
+    };
+    emitKeypressEvents(stdin);
+    stdin.setRawMode(true);
+    stdin.resume();
+    stdin.on("keypress", onKey);
+    stdout.write("\x1b[?25l");
+    list();
+  });
+}
+
 // ─── New projects ───
 
 async function createProject(flags) {
   let kind = flags.includes("--next") ? "next" : flags.includes("--vite") ? "vite" : null;
   if (!kind) {
-    if (!process.stdin.isTTY) fail(`There's no project here. To create one, add --next or --vite: npx ${PACKAGE} init my-app --next`);
-    const rl = createInterface({ input: process.stdin, output: process.stdout });
-    const answer = (await rl.question("No project here yet. Create one with (1) Next.js or (2) Vite? ")).trim().toLowerCase();
-    rl.close();
-    kind = ["1", "next", "next.js"].includes(answer) ? "next" : ["2", "vite"].includes(answer) ? "vite" : fail("Nothing was created.");
+    if (!process.stdin.isTTY || !process.stdout.isTTY) fail(`There's no project here. To create one, add --next or --vite: npx ${PACKAGE} init my-app --next`);
+    kind = await choose("No project here yet. Create one with", [
+      { value: "next", label: "Next.js", hint: "App Router and TypeScript", color: cyan },
+      { value: "vite", label: "Vite", hint: "React and TypeScript", color: mint },
+    ]);
+    if (!kind) fail("Nothing was created.");
   }
   mkdirSync(cwd, { recursive: true });
   const pm = packageManager();
@@ -263,7 +322,7 @@ async function init(args) {
   }
   const add = short ? { npm: "npx curveui", pnpm: "pnpm curveui", yarn: "yarn curveui", bun: "bunx curveui" }[pm] : `npx ${PACKAGE}`;
   const button = join(dirname(foundation), "button", "button");
-  say(`\nReady.${folder ? ` Go to the project first: cd ${folder}` : ""}\n\n  ${add} add button${entry ? `\n  import { Button } from "${importPath(entry, button)}";   in ${entry}` : ""}\n\nBrowse components: ${SITE}/components/button`);
+  say(`\n${bold(green("Ready."))}${folder ? ` Go to the project first: ${cyan(`cd ${folder}`)}` : ""}\n\n  ${cyan(`${add} add button`)}${entry ? `\n  import { Button } from "${importPath(entry, button)}";   ${dim(`in ${entry}`)}` : ""}\n\nBrowse components: ${violet(`${SITE}/components/button`)}`);
 }
 
 async function add(args) {

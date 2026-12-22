@@ -8,6 +8,10 @@ npx @curveui/cli init        # once per project
 npx curveui add button       # any time after that
 ```
 
+<img alt="Curve UI components in use" src="https://raw.githubusercontent.com/curveui/ui/main/.github/assets/demo-light.webp" width="100%">
+
+Use it often? Install it once with `npm install -g @curveui/cli`, then run `curveui init` and `curveui add button`.
+
 ## init
 
 In an existing project, run it in the app's folder. It:
@@ -19,7 +23,7 @@ In an existing project, run it in the app's folder. It:
 
 You don't need Tailwind. Running it again changes nothing that is already set up.
 
-To start a new project, name a folder: `npx @curveui/cli init my-app --next` (or `--vite`).
+To start a new project, run it in an empty folder and choose Next.js or Vite, or name a folder: `npx @curveui/cli init my-app --next` (or `--vite`).
 In a monorepo, name the app: `npx @curveui/cli init apps/web`.
 
 ## add
