@@ -1,0 +1,37 @@
+name: Command
+on:
+  push:
+    branches: [main]
+    paths: ["packages/cli/**", ".github/workflows/cli.yml"]
+  pull_request:
+    paths: ["packages/cli/**"]
+  workflow_dispatch:
+jobs:
+  smoke:
+    name: ${{ matrix.os }}, ${{ matrix.pm }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        pm: [npm]
+        include:
+          - { os: windows-latest, pm: pnpm }
+          - { os: windows-latest, pm: bun }
+          - { os: ubuntu-latest, pm: yarn }
+    env:
+      PM: ${{ matrix.pm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: matrix.pm == 'pnpm' || matrix.pm == 'yarn'
+        run: npm install -g ${{ matrix.pm }}
+      - if: matrix.pm == 'bun'
+        uses: oven-sh/setup-bun@v2
+      - run: node packages/cli/test/smoke.mjs login
+      - run: node packages/cli/test/smoke.mjs next
+      - if: always()
+        run: node packages/cli/test/smoke.mjs vite

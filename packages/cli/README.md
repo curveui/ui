@@ -56,7 +56,7 @@ the page's address: `curveui.com/components/date-picker` is `date-picker`.
 | Add one component | `npx curveui add button` |
 | Add several at once | `npx curveui add button dialog tabs` |
 | Get the latest version of a component | `npx curveui add button --overwrite` |
-| Sign in for Pro components | `npx @curveui/cli login` |
+| Sign in for Pro components | `npx @curveui/cli@latest login` |
 | See the help | `npx curveui --help` |
 
 `--overwrite` replaces your copy, including any changes you made to it. Commit your work first.
@@ -110,7 +110,7 @@ Accents: `neutral`, `blue`, `violet`, `rose`, `coral`, `orange`, `amber`, `green
 2. Sign in once on your computer, and paste the token when it asks:
 
    ```sh
-   npx @curveui/cli login
+   npx @curveui/cli@latest login
    ```
 
 3. Add Pro components the same way, in any project: `npx curveui add kanban-board`
@@ -128,7 +128,8 @@ instead. It is used before the saved one. Don't commit it.
 | `Set up this project first` | Run `npx @curveui/cli init` in this folder. |
 | `No package.json here, and the folder isn't empty` | Go to your app's folder first, or name a new one: `npx @curveui/cli init my-app`. |
 | `This looks like the top of a monorepo` | Run `init` with one of the apps it lists. |
-| `Not in the free library` | Check the spelling. If it's a Pro component, run `npx @curveui/cli login` first. |
+| `Not in the free library` | Check the spelling. If it's a Pro component, run `npx @curveui/cli@latest login` first. |
+| `Unknown command: login` | This project has an older version. Update it: `npm install -D @curveui/cli@latest`. |
 | `failed to resolve import "@/components/…"` in Vite | Use a relative path, as in step 3, or [set up `@/` in Vite](https://curveui.com/docs/installation#vite). |
 
 Still stuck? [Open an issue](https://github.com/curveui/ui/issues).
