@@ -12,7 +12,9 @@ const CLI = fileURLToPath(new URL("../bin/curveui.mjs", import.meta.url));
 const windows = process.platform === "win32";
 const pm = process.env.PM || "npm";
 const root = mkdtempSync(join(tmpdir(), "curveui smoke ")); // a space in the path, as in many Windows user folders
-const env = { ...process.env, npm_config_user_agent: `${pm}/0 node`, XDG_CONFIG_HOME: join(root, "config") };
+// What the package manager would report; create-next-app writes the version into the project
+const version = spawnSync(pm, ["--version"], { encoding: "utf8", shell: windows }).stdout.trim();
+const env = { ...process.env, npm_config_user_agent: `${pm}/${version} node`, XDG_CONFIG_HOME: join(root, "config") };
 delete env.CURVEUI_TOKEN;
 
 const node = (args, options = {}) => spawnSync(process.execPath, args, { env, encoding: "utf8", ...options });
