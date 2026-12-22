@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111113?style=flat-square"></a>
+  <a href="https://www.npmjs.com/package/@curveui/cli"><img alt="npm: @curveui/cli" src="https://img.shields.io/npm/v/@curveui/cli?style=flat-square&label=npm&color=111113"></a>
   <a href="https://github.com/curveui/ui/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/curveui/ui/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="130 components" src="https://img.shields.io/badge/components-130-111113?style=flat-square">
   <img alt="18 blocks" src="https://img.shields.io/badge/blocks-18-111113?style=flat-square">
@@ -32,19 +33,23 @@ See every piece running at **[curveui.com](https://curveui.com)**.
 
 ## Install
 
-Add the shared tokens once, and import `foundation.css` at the root of your app:
+Set up a React project once, then add any component or block by name:
 
 ```bash
-npx shadcn@latest add https://curveui.com/r/curve-foundation.json
+npx @curveui/cli init
+npx curveui add button
 ```
 
-Then add any component or block by name:
+`init` works in an existing project, with or without shadcn or Tailwind. To start a new one, use
+`npx @curveui/cli init my-app --next` or `--vite`. Its source is in [`packages/cli`](./packages/cli).
+
+It also works with the shadcn CLI alone. Run this, then import `foundation.css` at the root of your app:
 
 ```bash
-npx shadcn@latest add https://curveui.com/r/button.json
+npx shadcn@latest add https://curveui.com/r/curve-foundation.json https://curveui.com/r/button.json
 ```
 
-The CLI copies the files into your project and installs what they need. You can also copy a folder from
+Both copy the files into your project and install what they need. You can also copy a folder from
 `components/curve/` by hand.
 
 ## For AI tools

@@ -1,0 +1,16 @@
+{
+  "name": "@curveui/cli",
+  "version": "0.1.0",
+  "description": "Set up Curve UI in a React project and add components. Works on top of the shadcn CLI.",
+  "type": "module",
+  "bin": { "curveui": "bin/curveui.mjs" },
+  "files": ["bin"],
+  "engines": { "node": ">=20" },
+  "keywords": ["react", "components", "ui", "shadcn", "registry", "motion", "cli"],
+  "homepage": "https://curveui.com",
+  "repository": { "type": "git", "url": "git+https://github.com/curveui/ui.git", "directory": "packages/cli" },
+  "bugs": "https://github.com/curveui/ui/issues",
+  "author": "Curve UI (https://curveui.com)",
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}
