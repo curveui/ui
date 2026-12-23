@@ -107,7 +107,7 @@ Use Curve UI (curveui.com) for UI components. Docs for AI: https://curveui.com/l
 
 ## What's inside
 
-**130 components.** Each link opens a live demo.
+**131 components.** Each link opens a live demo.
 
 | | |
 |---|---|
@@ -119,7 +119,7 @@ Use Curve UI (curveui.com) for UI components. Docs for AI: https://curveui.com/l
 | **Selects** | [Select](https://curveui.com/components/select) · [Combobox](https://curveui.com/components/combobox) · [Multi-select](https://curveui.com/components/multi-select) · [Morph select](https://curveui.com/components/morph-select) · [Chip group](https://curveui.com/components/chip-group) |
 | **Toggles** | [Radio cards](https://curveui.com/components/radio-cards) · [Billing toggle](https://curveui.com/components/billing-toggle) · [Checkbox](https://curveui.com/components/checkbox) · [Radio group](https://curveui.com/components/radio-group) · [Switch](https://curveui.com/components/switch) · [Segmented control](https://curveui.com/components/segmented-control) · [Rating](https://curveui.com/components/rating) · [Toggle group](https://curveui.com/components/toggle-group) |
 | **Sliders** | [Slider](https://curveui.com/components/slider) · [Elastic slider](https://curveui.com/components/elastic-slider) · [Range histogram slider](https://curveui.com/components/range-histogram-slider) · [Ruler slider](https://curveui.com/components/ruler-slider) |
-| **Pickers** | [Calendar](https://curveui.com/components/calendar) · [Date picker](https://curveui.com/components/date-picker) · [Date range picker](https://curveui.com/components/date-range-picker) · [Time picker](https://curveui.com/components/time-picker) · [Color picker](https://curveui.com/components/color-picker) · [Accent picker](https://curveui.com/components/accent-picker) |
+| **Pickers** | [Calendar](https://curveui.com/components/calendar) · [Date picker](https://curveui.com/components/date-picker) · [Date range picker](https://curveui.com/components/date-range-picker) · [Time picker](https://curveui.com/components/time-picker) · [Color picker](https://curveui.com/components/color-picker) · [Accent picker](https://curveui.com/components/accent-picker) · [Payment calendar](https://curveui.com/components/payment-calendar) |
 | **Editors** | [Rich text editor](https://curveui.com/components/rich-text-editor) · [Signature pad](https://curveui.com/components/signature-pad) · [File dropzone](https://curveui.com/components/file-dropzone) |
 | **Navigation** | [Tabs](https://curveui.com/components/tabs) · [Breadcrumb](https://curveui.com/components/breadcrumb) · [Pagination](https://curveui.com/components/pagination) |
 | **Expand** | [Scroll area](https://curveui.com/components/scroll-area) · [Accordion](https://curveui.com/components/accordion) · [Expandable card](https://curveui.com/components/expandable-card) · [Resizable panels](https://curveui.com/components/resizable-panels) · [Expandable text](https://curveui.com/components/expandable-text) |
