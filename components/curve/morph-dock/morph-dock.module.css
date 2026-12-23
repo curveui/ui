@@ -1,0 +1,41 @@
+/* Morph dock. One surface that grows upwards; the row of icons at its foot never moves. */
+.root { position: relative; height: 3.75rem; color: var(--foreground); font-family: var(--font-body); font-size: var(--text-sm); text-align: start; }
+.root[data-fixed] { --layer-dock: 60; position: fixed; bottom: max(var(--space-4), env(safe-area-inset-bottom)); left: 50%; z-index: var(--layer-dock); translate: -50% 0; }
+.shell {
+  --edge: color-mix(in oklab, var(--foreground) 8%, transparent);
+  position: absolute; bottom: 0; left: 50%; overflow: hidden; translate: -50% 0;
+  border-radius: var(--radius-panel); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--edge), var(--shadow-floating);
+}
+.panel { position: absolute; bottom: 3.75rem; left: 50%; translate: -50% 0; box-sizing: border-box; max-height: min(26rem, 65dvh); overflow-y: auto; outline: 0; overscroll-behavior: contain; }
+
+.row { position: absolute; bottom: 0; left: 50%; display: flex; align-items: center; gap: var(--space-1); box-sizing: border-box; height: 3.75rem; padding: var(--space-2); translate: -50% 0; }
+.mark { position: absolute; top: var(--space-2); left: 0; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-control); background: color-mix(in oklab, var(--foreground) 7%, transparent); }
+.line { flex: none; width: 1px; height: 1.25rem; margin: 0 var(--space-1); background: var(--border); }
+.item {
+  position: relative; display: grid; flex: none; box-sizing: border-box; width: 2.75rem; height: 2.75rem; padding: 0; place-items: center;
+  border: 0; border-radius: var(--radius-control); background: none; color: var(--text-secondary); cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.item[data-on] { color: var(--foreground); }
+.item:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
+.icon { display: grid; place-items: center; transition: transform var(--duration-standard) var(--ease-standard); }
+.icon svg { display: block; width: 1.25rem; height: 1.25rem; }
+.item:active .icon { transform: scale(.88); transition-duration: var(--duration-instant); }
+.badge {
+  position: absolute; top: .3125rem; right: .3125rem; box-sizing: border-box; min-width: 1rem; height: 1rem; padding: 0 .25rem; border-radius: var(--radius-pill);
+  background: var(--danger); box-shadow: 0 0 0 2px var(--surface-raised); color: var(--background); font-size: .625rem; font-weight: 500; line-height: 1rem; text-align: center; font-variant-numeric: tabular-nums;
+}
+.badge[data-dot] { top: .5625rem; right: .5625rem; min-width: 0; width: .5rem; height: .5rem; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .item:hover { color: var(--foreground); }
+  .item:hover .icon { transform: translateY(-2px) scale(1.12); }
+  .item:active .icon { transform: scale(.88); }
+}
+
+.tip { --layer-popover: 80; z-index: var(--layer-popover); padding: .3125rem .625rem; border-radius: calc(var(--radius-control) - var(--space-2)); background: var(--foreground); box-shadow: var(--shadow-raised); color: var(--background); font-family: var(--font-body); font-size: var(--text-xs); animation: tip-in var(--duration-fast) var(--ease-enter); }
+@keyframes tip-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .item, .icon { transition: none; }
+  .item .icon { transform: none !important; }
+  .tip { animation: none; }
+}
