@@ -20,6 +20,9 @@
 /* Stage: fills the rest of the screen and is the visible crop. The window runs past its bottom edge; the mask fades it into the
    mesh, so there is no hard edge. The halo above leaves room for the light behind the window. */
 .stage { --halo: 96px; position: relative; flex: 1 1 0; box-sizing: border-box; width: 100%; min-height: 0; max-width: calc(1200px + 2 * var(--space-10)); margin: calc(var(--space-12) - var(--halo)) auto 0; overflow: hidden; padding: var(--halo) var(--space-10) 0; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+/* The halo reaches up over the buttons above, so only what stands on the stage takes the pointer */
+.stage { pointer-events: none; }
+.stage > :not(.glow) { pointer-events: auto; }
 .glow {
   position: absolute; z-index: -1; top: calc(var(--halo) - 110px); left: 10%; right: 10%; height: 240px;
   background: radial-gradient(50% 50% at 50% 50%, var(--hero-glow), transparent 72%);
