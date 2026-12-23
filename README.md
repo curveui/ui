@@ -107,7 +107,7 @@ Use Curve UI (curveui.com) for UI components. Docs for AI: https://curveui.com/l
 
 ## What's inside
 
-**131 components.** Each link opens a live demo.
+**132 components.** Each link opens a live demo.
 
 | | |
 |---|---|
@@ -121,7 +121,7 @@ Use Curve UI (curveui.com) for UI components. Docs for AI: https://curveui.com/l
 | **Sliders** | [Slider](https://curveui.com/components/slider) · [Elastic slider](https://curveui.com/components/elastic-slider) · [Range histogram slider](https://curveui.com/components/range-histogram-slider) · [Ruler slider](https://curveui.com/components/ruler-slider) |
 | **Pickers** | [Calendar](https://curveui.com/components/calendar) · [Date picker](https://curveui.com/components/date-picker) · [Date range picker](https://curveui.com/components/date-range-picker) · [Time picker](https://curveui.com/components/time-picker) · [Color picker](https://curveui.com/components/color-picker) · [Accent picker](https://curveui.com/components/accent-picker) · [Payment calendar](https://curveui.com/components/payment-calendar) |
 | **Editors** | [Rich text editor](https://curveui.com/components/rich-text-editor) · [Signature pad](https://curveui.com/components/signature-pad) · [File dropzone](https://curveui.com/components/file-dropzone) |
-| **Navigation** | [Tabs](https://curveui.com/components/tabs) · [Breadcrumb](https://curveui.com/components/breadcrumb) · [Pagination](https://curveui.com/components/pagination) |
+| **Navigation** | [Tabs](https://curveui.com/components/tabs) · [Breadcrumb](https://curveui.com/components/breadcrumb) · [Pagination](https://curveui.com/components/pagination) · [Workspace sidebar](https://curveui.com/components/workspace-sidebar) |
 | **Expand** | [Scroll area](https://curveui.com/components/scroll-area) · [Accordion](https://curveui.com/components/accordion) · [Expandable card](https://curveui.com/components/expandable-card) · [Resizable panels](https://curveui.com/components/resizable-panels) · [Expandable text](https://curveui.com/components/expandable-text) |
 | **Overlays** | [Dialog](https://curveui.com/components/dialog) · [Drawer](https://curveui.com/components/drawer) · [Bottom sheet](https://curveui.com/components/bottom-sheet) · [Popover](https://curveui.com/components/popover) · [Hover card](https://curveui.com/components/hover-card) · [Tooltip](https://curveui.com/components/tooltip) |
 | **Messages** | [Alert](https://curveui.com/components/alert) · [Toast](https://curveui.com/components/toast) · [Toast stack](https://curveui.com/components/toast-stack) · [Announcement bar](https://curveui.com/components/announcement-bar) · [Cookie consent](https://curveui.com/components/cookie-consent) |
