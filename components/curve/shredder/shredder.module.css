@@ -1,0 +1,101 @@
+/* Shredder. One white machine with a clear bin; the only colour is what is on the pages. */
+.root {
+  --body: oklch(99.4% .001 85);
+  --body-low: oklch(95.6% .003 80);
+  --lid: oklch(97.4% .002 80);
+  --rim: oklch(0% 0 0 / .07);
+  --gleam: oklch(100% 0 0);
+  --gap: oklch(24% .006 70);
+  --glass: oklch(96.4% .002 80);
+  --glass-low: oklch(93.4% .004 78);
+  --paper: oklch(99.8% 0 0);
+  --cut: oklch(30% .012 70 / .2);
+  --shade: oklch(34% .014 70);
+  --cast: oklch(35% .015 70 / .16);
+  --cast-near: oklch(35% .015 70 / .14);
+  --on: oklch(68% .15 155);
+  position: relative; display: grid; gap: var(--space-8); width: 100%; max-width: 22rem; outline: 0;
+  color: var(--foreground); font-family: var(--font-body); font-size: var(--text-sm); text-align: start;
+}
+:global([data-theme="dark"]) .root {
+  --body: oklch(35% .002 75);
+  --body-low: oklch(29% .002 75);
+  --lid: oklch(39% .002 75);
+  --rim: oklch(100% 0 0 / .09);
+  --gleam: oklch(100% 0 0 / .16);
+  --gap: oklch(11% .003 75);
+  --glass: oklch(23.5% .002 75);
+  --glass-low: oklch(20% .002 75);
+  --paper: oklch(95% .003 85);
+  --cut: oklch(10% .01 70 / .4);
+  --shade: oklch(12% .008 70);
+  --cast: oklch(0% 0 0 / .45);
+  --cast-near: oklch(0% 0 0 / .4);
+}
+
+.desk { position: relative; }
+/* Room for two rows, so the machine stays put while pages come and go */
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: var(--space-4) var(--space-4); min-height: 21rem; margin: 0; padding: 0; list-style: none; }
+.empty { position: absolute; inset: 0; display: grid; margin: 0; place-items: center; color: var(--text-muted); }
+.tile {
+  display: grid; gap: var(--space-2); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: grab; outline: 0;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.tile:active { cursor: grabbing; }
+.page, [data-piece] > .page, [data-sheet] > .page { container-type: inline-size; display: block; box-sizing: border-box; aspect-ratio: 3 / 4; overflow: hidden; border-radius: .25rem; background: var(--paper); }
+.tile .page { box-shadow: 0 0 0 .5px var(--rim), 0 1px 2px var(--cast-near), 0 6px 14px -6px var(--cast); transition: transform var(--duration-standard) var(--ease-standard); }
+.name { overflow: hidden; padding-inline: .125rem; color: var(--text-secondary); font-size: var(--text-xs); line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap; transition: opacity var(--duration-fast); }
+.tile[aria-pressed="true"] .page { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.tile[aria-pressed="true"] .name { color: var(--foreground); }
+.tile:focus-visible .page { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.tile[aria-pressed="true"]:focus-visible .page { outline-width: 3px; }
+.tile[data-flying] .page { visibility: hidden; transition: none; }
+.tile[data-flying] .name { opacity: 0; }
+
+/* The page in the hand, over everything. Beside the list and never in the way of a press. */
+.air { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.air > [data-sheet] { will-change: transform; }
+.air > [data-sheet] > .page { box-shadow: 0 0 0 .5px var(--rim), 0 2px 4px var(--cast-near), 0 18px 30px -10px var(--cast); outline: 0; }
+
+.machine { position: relative; }
+.top { position: relative; z-index: 1; display: grid; height: 1.375rem; margin-inline: .625rem; place-items: center; border-radius: 1.125rem 1.125rem 0 0; background: linear-gradient(var(--lid), var(--body-low)); box-shadow: 0 0 0 1px var(--rim), inset 0 1px 0 var(--gleam); }
+.slot { width: 56%; height: .4375rem; border-radius: var(--radius-pill); background: var(--gap); box-shadow: inset 0 2px 3px oklch(0% 0 0 / .5), 0 1px 0 var(--gleam); }
+.front {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: var(--space-3); box-sizing: border-box; height: 3.5rem; padding: 0 .625rem 0 1.125rem;
+  border-radius: 1.125rem; background: linear-gradient(var(--body) 30%, var(--body-low)); box-shadow: 0 0 0 1px var(--rim), inset 0 1.5px 0 var(--gleam), 0 10px 18px -8px var(--cast), 0 2px 4px var(--cast-near);
+}
+.light { flex: none; width: .4375rem; height: .4375rem; border-radius: 50%; background: color-mix(in oklab, var(--foreground) 18%, transparent); transition: background var(--duration-fast); }
+.machine[data-busy] .light { background: var(--on); box-shadow: 0 0 0 3px color-mix(in oklab, var(--on) 22%, transparent); }
+.say { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.key { position: relative; flex: none; height: 2.25rem; padding: 0 var(--space-4); border: 0; border-radius: .75rem; background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--foreground); font: inherit; font-weight: 500; cursor: pointer; transition: background var(--duration-fast), scale var(--duration-fast); animation: key-in var(--duration-standard) var(--ease-enter); }
+.key::after { position: absolute; inset: -.25rem; content: ""; }
+.key[data-main] { background: var(--foreground); color: var(--background); }
+.key:active { scale: .96; }
+.key:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+@keyframes key-in { from { opacity: 0; scale: .92; } }
+
+.bin {
+  position: relative; box-sizing: border-box; height: 11.75rem; margin: -.75rem 1rem 0; overflow: hidden; border-radius: 0 0 1.75rem 1.75rem;
+  background: linear-gradient(var(--glass), var(--glass-low)); box-shadow: 0 0 0 1px var(--rim), 0 22px 30px -18px var(--cast);
+}
+.inside { position: absolute; inset: .75rem 0 0; }
+/* the machine's shadow on what hangs out of it, and the light on the glass */
+.bin::before { position: absolute; z-index: 1; inset: .75rem 0 auto; height: 2rem; background: linear-gradient(var(--cast), transparent); content: ""; pointer-events: none; }
+.bin::after { position: absolute; z-index: 1; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent 3%, color-mix(in oklab, var(--gleam) 55%, transparent) 4% 6.5%, transparent 7.5%); box-shadow: inset 0 -1.5px 0 var(--gleam); content: ""; pointer-events: none; }
+/* only the back of a strip is blank: behind the front it would show as a line at every joint */
+.inside [data-piece][data-back] { background: var(--paper); }
+.inside [data-piece] > :last-child { background: var(--shade); }
+.inside [data-piece]::after { position: absolute; inset: 0; box-shadow: inset .5px 0 var(--cut), inset -.5px 0 var(--cut); content: ""; }
+
+.machine[data-busy] .top, .machine[data-busy] .front { animation: hum 90ms linear infinite; }
+@keyframes hum { 25% { transform: translate(.35px, .2px); } 75% { transform: translate(-.35px, -.2px); } }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .page { transform: translateY(-3px) rotate(-.6deg); }
+  .key:hover { background: color-mix(in oklab, var(--foreground) 11%, transparent); }
+  .key[data-main]:hover { background: color-mix(in oklab, var(--foreground) 86%, var(--background)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page, .key, .light, .name { animation: none !important; transition: none !important; }
+  .tile:hover .page { transform: none; }
+  .machine[data-busy] .top, .machine[data-busy] .front { animation: none; }
+}

@@ -107,12 +107,12 @@ Use Curve UI (curveui.com) for UI components. Docs for AI: https://curveui.com/l
 
 ## What's inside
 
-**133 components.** Each link opens a live demo.
+**134 components.** Each link opens a live demo.
 
 | | |
 |---|---|
 | **Buttons** | [Button](https://curveui.com/components/button) · [Action button](https://curveui.com/components/action-button) · [Split button](https://curveui.com/components/split-button) · [Button group](https://curveui.com/components/button-group) · [Floating button group](https://curveui.com/components/floating-button-group) · [Expanding button group](https://curveui.com/components/expanding-button-group) · [Copy button](https://curveui.com/components/copy-button) · [Action swap](https://curveui.com/components/action-swap) · [Icon morph](https://curveui.com/components/icon-morph) · [Confirm morph](https://curveui.com/components/confirm-morph) · [Theme switcher](https://curveui.com/components/theme-switch) |
-| **Gestures** | [Hold to confirm](https://curveui.com/components/hold-to-confirm) · [Swipe actions](https://curveui.com/components/swipe-actions) · [Reactions](https://curveui.com/components/reactions) |
+| **Gestures** | [Hold to confirm](https://curveui.com/components/hold-to-confirm) · [Swipe actions](https://curveui.com/components/swipe-actions) · [Reactions](https://curveui.com/components/reactions) · [Shredder](https://curveui.com/components/shredder) |
 | **Menus** | [Dropdown menu](https://curveui.com/components/dropdown-menu) · [Context menu](https://curveui.com/components/context-menu) · [User menu](https://curveui.com/components/user-menu) |
 | **Text fields** | [Input](https://curveui.com/components/input) · [Textarea](https://curveui.com/components/textarea) · [Password field](https://curveui.com/components/password-field) · [Password strength](https://curveui.com/components/password-strength) · [Search field](https://curveui.com/components/search-field) · [Expanding search](https://curveui.com/components/expanding-search) · [Inline edit](https://curveui.com/components/inline-edit) · [Form field](https://curveui.com/components/form-field) |
 | **Special inputs** | [Number field](https://curveui.com/components/number-field) · [Money input](https://curveui.com/components/money-input) · [Phone input](https://curveui.com/components/phone-input) · [Scrub input](https://curveui.com/components/scrub-input) · [Tag input](https://curveui.com/components/tag-input) · [Mention input](https://curveui.com/components/mention-input) · [Shortcut recorder](https://curveui.com/components/shortcut-recorder) |
